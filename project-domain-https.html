@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Personal domain and HTTPS Project | Anis Durrani</title>
+  <meta name="description" content="anisdurrani.app with DNS records and a Let's Encrypt certificate">
+  <meta name="author" content="Anis Durrani">
+  <meta name="theme-color" content="#140b33">
+  <meta property="og:title" content="Personal domain and HTTPS Project | Anis Durrani">
+  <meta property="og:description" content="anisdurrani.app with DNS records and a Let's Encrypt certificate">
+  <meta property="og:type" content="website">
+
+  <!-- Favicons -->
+  <link href="images/favicon.svg" rel="icon" type="image/svg+xml">
+  <link href="images/favicon.png" rel="alternate icon" type="image/png">
+  <link href="images/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="vendor/aos/aos.css" rel="stylesheet">
+  <link href="vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Based on the DevFolio template by BootstrapMade.com
+  * Template URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="portfolio-details-page">
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <h1 class="sitename">Anis Durrani</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list" role="button" aria-label="Toggle menu"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade">
+      <img src="images/page-title-bg.svg" alt="" class="page-title-bg">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="mb-2 mb-lg-0">Personal domain &amp; HTTPS</h1>
+        <p class="page-subtitle">anisdurrani.app on GitHub Pages</p>
+        </div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li class="current">Domain &amp; HTTPS</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Portfolio Details Section -->
+    <section id="portfolio-details" class="portfolio-details section">
+
+      <div class="container" data-aos="fade-up">
+
+        <img src="images/project-domain.svg" class="project-cover" alt="Personal domain &amp; HTTPS">
+
+        <div class="row justify-content-between gy-4 mt-4">
+
+          <div class="col-lg-8" data-aos="fade-up">
+            <div class="portfolio-description">
+
+              <h2>Giving myself a home on the internet</h2>
+              <p>
+                I registered <strong>anisdurrani.app</strong> through the GitHub Student Developer Pack and connected it to
+                GitHub Pages, so this website loads on my own domain over an encrypted HTTPS connection.
+              </p>
+              <h3>DNS records I configured</h3>
+              <ul>
+                <li><strong>A records</strong> pointing the root domain to GitHub Pages' four IPv4 addresses.</li>
+                <li><strong>CNAME</strong> making <code>www.anisdurrani.app</code> an alias of my GitHub Pages address.</li>
+                <li><strong>TXT</strong> records: one holding my university ID, and one proving to GitHub that I own the domain.</li>
+              </ul>
+              <h3>HTTPS and the .app domain</h3>
+              <p>
+                Every <code>.app</code> domain is on the browsers' HSTS preload list, which means browsers refuse to load it without HTTPS.
+                GitHub Pages requested a free Let's Encrypt certificate for my domain once the DNS records were in place, and renews it automatically.
+              </p>
+              <h3>What I learned</h3>
+              <ul>
+                <li>How DNS record types (A, AAAA, CNAME, TXT, NS, MX) fit together.</li>
+                <li>Why a low TTL is useful while you are still changing records.</li>
+                <li>How certificate authorities verify that you control a domain before issuing a certificate.</li>
+              </ul>
+
+            </div>
+          </div>
+
+          <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="portfolio-info">
+              <h3>Project information</h3>
+              <ul>
+                <li><strong>Category</strong> Networking, Web</li>
+                <li><strong>Registrar</strong> Name.com</li>
+                <li><strong>Hosting</strong> GitHub Pages</li>
+                <li><strong>Certificate</strong> Let's Encrypt</li>
+                <li><strong>Date</strong> December 2026</li>
+                <li><a href="projects.html" class="btn-visit align-self-start">All projects</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="post-nav">
+          <a href="projects.html"><i class="bi bi-grid"></i> All projects</a>
+          <a href="project-portfolio-website.html">Next: Portfolio Website <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Details Section -->
+
+  </main>
+
+  <footer id="footer" class="footer accent-background">
+
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© <span>2026</span> <strong class="px-1 sitename">Anis Durrani</strong> <span>All Rights Reserved</span></p>
+      </div>
+      <div class="social-links d-flex justify-content-center">
+        <a href="https://www.instagram.com/zayn.lol__/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="mailto:anisdurraniofficial@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+      </div>
+      <div class="credits">
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        Designed by <a href="https://bootstrapmade.com/" target="_blank" rel="noopener">BootstrapMade</a> Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/aos/aos.js"></script>
+  <script src="vendor/typed.js/typed.umd.js"></script>
+  <script src="vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+  <!-- Site scripts -->
+  <script src="scripts/main.js"></script>
+  <script src="scripts/scroll-progress.js"></script>
+
+</body>
+
+</html>

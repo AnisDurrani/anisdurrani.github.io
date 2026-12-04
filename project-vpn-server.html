@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>VPN Server Project | Anis Durrani</title>
+  <meta name="description" content="How Anis Durrani built a self-hosted Outline VPN server on Microsoft Azure.">
+  <meta name="author" content="Anis Durrani">
+  <meta name="theme-color" content="#140b33">
+  <meta property="og:title" content="VPN Server Project | Anis Durrani">
+  <meta property="og:description" content="How Anis Durrani built a self-hosted Outline VPN server on Microsoft Azure.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicons -->
+  <link href="images/favicon.svg" rel="icon" type="image/svg+xml">
+  <link href="images/favicon.png" rel="alternate icon" type="image/png">
+  <link href="images/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="vendor/aos/aos.css" rel="stylesheet">
+  <link href="vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="css/main.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Based on the DevFolio template by BootstrapMade.com
+  * Template URL: https://bootstrapmade.com/devfolio-bootstrap-portfolio-html-template/
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="portfolio-details-page">
+
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header id="header" class="header d-flex align-items-center sticky-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="index.html" class="logo d-flex align-items-center">
+        <h1 class="sitename">Anis Durrani</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list" role="button" aria-label="Toggle menu"></i>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background" data-aos="fade">
+      <img src="images/page-title-bg.svg" alt="" class="page-title-bg">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="mb-2 mb-lg-0">Self-hosted VPN Server</h1>
+        <p class="page-subtitle">Outline on Microsoft Azure</p>
+        </div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li class="current">VPN Server</li>
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Portfolio Details Section -->
+    <section id="portfolio-details" class="portfolio-details section">
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="portfolio-details-slider swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "navigation": {
+                "nextEl": ".swiper-button-next",
+                "prevEl": ".swiper-button-prev"
+              },
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              }
+            }
+          </script>
+          <div class="swiper-wrapper align-items-center">
+
+            <div class="swiper-slide">
+              <img src="images/vpn-architecture.svg" alt="Diagram of how the VPN works">
+            </div>
+
+            <div class="swiper-slide">
+              <img src="images/vpn-ports.svg" alt="Ports opened in the Azure firewall">
+            </div>
+
+            <div class="swiper-slide">
+              <img src="images/vpn-clients.svg" alt="Connecting devices with an access key">
+            </div>
+
+          </div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+        <div class="row justify-content-between gy-4 mt-4">
+
+          <div class="col-lg-8" data-aos="fade-up">
+            <div class="portfolio-description">
+              <h2>Why I built my own VPN</h2>
+              <p>
+                A VPN creates a secure connection over an insecure network, but every bit of your traffic goes through
+                whoever runs the server. That makes a VPN provider a huge privacy risk rather than a privacy tool.
+                The most trustworthy VPN is one you own and manage yourself, so I built one.
+              </p>
+              <h3>How I set it up</h3>
+              <p>
+                I created a small Ubuntu 24.04 virtual machine on Microsoft Azure (Austria East region) using my student credits,
+                and opened only the ports the VPN needs in the Azure network security group. Then I installed
+                <a href="https://getoutline.org/" target="_blank" rel="noopener">Outline</a>, which runs a Shadowsocks server in Docker,
+                and generated access keys for my devices.
+              </p>
+              <h3>What I learned</h3>
+              <ul>
+                <li>How cloud firewalls (network security groups) control which ports are reachable.</li>
+                <li>Why running the VPN on port 443 helps it work on strict networks like campus Wi-Fi.</li>
+                <li>That student subscriptions limit regions and VM sizes, so you have to check what is actually available.</li>
+                <li>Keeping secrets (access keys, management URLs, SSH keys) private is part of running a server.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="portfolio-info">
+              <h3>Project information</h3>
+              <ul>
+                <li><strong>Category</strong> Security, Networking</li>
+                <li><strong>Platform</strong> Microsoft Azure</li>
+                <li><strong>Software</strong> Outline (Shadowsocks), Docker, Ubuntu</li>
+                <li><strong>Date</strong> December 2026</li>
+                <li><a href="projects.html" class="btn-visit align-self-start">All projects</a></li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="post-nav">
+          <a href="projects.html"><i class="bi bi-grid"></i> All projects</a>
+          <a href="project-domain-https.html">Next: Domain &amp; HTTPS <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Details Section -->
+
+  </main>
+
+  <footer id="footer" class="footer accent-background">
+
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© <span>2026</span> <strong class="px-1 sitename">Anis Durrani</strong> <span>All Rights Reserved</span></p>
+      </div>
+      <div class="social-links d-flex justify-content-center">
+        <a href="https://www.instagram.com/zayn.lol__/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="mailto:anisdurraniofficial@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+      </div>
+      <div class="credits">
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        Designed by <a href="https://bootstrapmade.com/" target="_blank" rel="noopener">BootstrapMade</a> Distributed by <a href="https://themewagon.com" target="_blank" rel="noopener">ThemeWagon</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/aos/aos.js"></script>
+  <script src="vendor/typed.js/typed.umd.js"></script>
+  <script src="vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Site scripts -->
+  <script src="scripts/main.js"></script>
+  <script src="scripts/scroll-progress.js"></script>
+
+</body>
+
+</html>
